@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omar Derdare | Full-Stack Developer</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* custom overrides & smooth transitions */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .floating-badge {
+            animation: float 5s ease-in-out infinite;
+        }
+        .floating-badge:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .floating-badge:nth-child(3) {
+            animation-delay: 1s;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+        .pulse-dot {
+            animation: pulse-dot 2s infinite;
+        }
+        /* card hover lift */
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -12px rgba(108, 99, 255, 0.25);
+        }
+        .skill-item {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .skill-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px -8px rgba(108, 99, 255, 0.15);
+        }
+        .hero-avatar {
+            animation: float 6s ease-in-out infinite;
+        }
+        .ring-spin {
+            animation: spin 30s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* dark mode toggle – tailwind dark: variant */
+        .dark .dark\:bg-dark-card {
+            background-color: #1e1e32;
+        }
+        .dark .dark\:bg-dark-primary {
+            background-color: #0f0f1a;
+        }
+        .dark .dark\:bg-dark-secondary {
+            background-color: #16162a;
+        }
+        .dark .dark\:text-dark-primary {
+            color: #e8e8f0;
+        }
+        .dark .dark\:text-dark-secondary {
+            color: #b8b8d0;
+        }
+        .dark .dark\:text-dark-muted {
+            color: #8888aa;
+        }
+        .dark .dark\:border-dark-border {
+            border-color: #2e2e4a;
+        }
+        .dark .dark\:shadow-dark {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+        .dark .dark\:shadow-dark-hover {
+            box-shadow: 0 16px 48px rgba(108, 99, 255, 0.2);
+        }
+        .dark .dark\:bg-dark-nav {
+            background-color: rgba(15, 15, 26, 0.85);
+        }
+        .dark .dark\:border-dark-border-light {
+            border-color: #3a3a5a;
+        }
+        /* reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* toast */
+        .toast {
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast.hide {
+            transform: translateY(120px);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-dark-primary dark:text-dark-primary transition-colors duration-300">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white/75 dark:bg-dark-nav backdrop-blur-md border-b border-gray-200 dark:border-dark-border transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+            <a href="#" class="text-2xl font-extrabold tracking-tight">O<span class="text-indigo-600 dark:text-indigo-400">D</span></a>
+            <ul id="navLinks" class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600 dark:text-dark-secondary">
+                <li><a href="#hero" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors active-nav">Home</a></li>
+                <li><a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a></li>
+                <li><a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a></li>
+                <li><a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a></li>
+                <li><a href="#testimonials" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Testimonials</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" class="w-10 h-10 rounded-full border border-gray-300 dark:border-dark-border flex items-center justify-center text-gray-700 dark:text-dark-secondary hover:border-indigo-500 dark:hover:border-indigo-400 transition-all">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                </button>
+                <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Toggle menu">
+                    <span class="block w-6 h-0.5 bg-gray-700 dark:bg-dark-primary transition-all"></span>
+                    <span class="block w-6 h-0.5 bg-gray-700 dark:bg-dark-primary transition-all"></span>
+                    <span class="block w-6 h-0.5 bg-gray-700 dark:bg-dark-primary transition-all"></span>
+                </button>
+            </div>
+        </div>
+        <!-- mobile menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-dark-secondary border-b border-gray-200 dark:border-dark-border px-6 py-4 space-y-3 text-sm font-medium text-gray-600 dark:text-dark-secondary">
+            <a href="#hero" class="block hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
+            <a href="#about" class="block hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+            <a href="#skills" class="block hover:text-indigo-600 dark:hover:text-indigo-400">Skills</a>
+            <a href="#projects" class="block hover:text-indigo-600 dark:hover:text-indigo-400">Projects</a>
+            <a href="#testimonials" class="block hover:text-indigo-600 dark:hover:text-indigo-400">Testimonials</a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="min-h-screen pt-24 pb-16 flex items-center relative overflow-hidden">
+        <!-- background glow -->
+        <div class="absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/10 dark:bg-indigo-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-6 w-full relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div class="text-center md:text-left">
+                <div class="flex flex-wrap gap-2 justify-center md:justify-start mb-4">
+                    <div class="inline-flex items-center gap-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">
+                        <span class="w-2.5 h-2.5 bg-green-400 rounded-full pulse-dot"></span>
+                        Available for freelance
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-4 py-1.5 rounded-full text-sm font-semibold">
+                        <i class="fas fa-map-marker-alt text-indigo-500"></i> Morocco
+                    </div>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                    Hi, I'm <br />
+                    <span class="bg-gradient-to-r from-indigo-500 to-purple-400 bg-clip-text text-transparent">Omar Derdare</span>
+                </h1>
+                <p class="text-gray-600 dark:text-dark-secondary text-lg max-w-md mx-auto md:mx-0 mt-4">
+                    Full-Stack Developer crafting beautiful, scalable web experiences with modern technologies like Tailwind CSS. 5+ years of turning ideas into digital products.
+                </p>
+                <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
+                    <a href="#projects" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3.5 rounded-full shadow-lg shadow-indigo-500/30 transition-all hover:-translate-y-1">
+                        <i class="fas fa-rocket"></i> View My Work
+                    </a>
+                    <a href="mailto:oderdare@gmail.com" class="inline-flex items-center gap-2 border-2 border-gray-300 dark:border-dark-border hover:border-indigo-500 dark:hover:border-indigo-400 font-semibold px-8 py-3.5 rounded-full transition-all hover:-translate-y-1">
+                        <i class="fas fa-envelope"></i> Contact Me
+                    </a>
+                </div>
+                
+                <!-- Social Icons Block -->
+                <div class="flex gap-4 mt-6 justify-center md:justify-start text-2xl">
+                    <a href="https://github.com/oderdare-star" target="_blank" class="text-gray-600 hover:text-indigo-600 dark:text-dark-secondary dark:hover:text-indigo-400 transition-colors" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/devomarlogic?igsh=MXNkamhwNWxjaXFmMQ==" target="_blank" class="text-gray-600 hover:text-indigo-600 dark:text-dark-secondary dark:hover:text-indigo-400 transition-colors" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-8 mt-8 pt-6 border-t border-gray-200 dark:border-dark-border justify-center md:justify-start">
+                    <div><span class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">5+</span><p class="text-sm text-gray-500 dark:text-dark-muted">Years</p></div>
+                    <div><span class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">30+</span><p class="text-sm text-gray-500 dark:text-dark-muted">Projects</p></div>
+                    <div><span class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">15+</span><p class="text-sm text-gray-500 dark:text-dark-muted">Clients</p></div>
+                </div>
+            </div>
+            <div class="relative flex justify-center">
+                <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full bg-gradient-to-br from-indigo-500 to-purple-400 flex items-center justify-center text-7xl text-white shadow-2xl shadow-indigo-500/30 hero-avatar">
+                    <span>👨‍💻</span>
+                    <div class="absolute inset-[-12px] rounded-full border-2 border-dashed border-indigo-400/30 ring-spin"></div>
+                </div>
+                <div class="absolute top-4 right-0 sm:right-4 bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-xl shadow-lg px-4 py-2.5 flex items-center gap-3 floating-badge">
+                    <i class="fab fa-tailwind  text-indigo-500 text-xl"></i>
+                    <span class="font-semibold text-sm">Tailwind CSS</span>
+                </div>
+                <div class="absolute bottom-4 left-0 sm:left-4 bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-xl shadow-lg px-4 py-2.5 flex items-center gap-3 floating-badge">
+                    <i class="fas fa-code text-indigo-500 text-xl"></i>
+                    <span class="font-semibold text-sm">React · Laravel</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="py-20 bg-white dark:bg-dark-secondary transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="reveal text-center md:text-left">
+                <span class="inline-block text-indigo-600 dark:text-indigo-400 text-xs font-bold tracking-widest uppercase bg-indigo-50 dark:bg-indigo-900/30 px-4 py-1.5 rounded-full mb-3">About Me</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Passionate about <span class="text-indigo-600 dark:text-indigo-400">building</span> things</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 mt-10">
+                <div class="reveal-left space-y-4 text-gray-600 dark:text-dark-secondary">
+                    <p>I'm a full-stack developer with a deep passion for creating intuitive, high-performance web applications. I believe great software is a blend of clean code, thoughtful design, and seamless user experience.</p>
+                    <p>From architecting microservices with Node.js to crafting pixel-perfect UIs with Tailwind CSS, React, and TypeScript, I bring a full-spectrum approach to every project. I thrive in collaborative environments and love mentoring junior developers.</p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">Tailwind CSS</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">PHP (OOP)</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">Laravel</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">SQL</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">React</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">Next.js</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">Node.js</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">TypeScript</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold">Docker</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 reveal-right">
+                    <div class="bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all">
+                        <i class="fas fa-code text-4xl text-indigo-500 mb-2"></i>
+                        <h4 class="text-2xl font-bold">5+</h4>
+                        <p class="text-sm text-gray-500 dark:text-dark-muted">Years Coding</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all">
+                        <i class="fas fa-trophy text-4xl text-indigo-500 mb-2"></i>
+                        <h4 class="text-2xl font-bold">12</h4>
+                        <p class="text-sm text-gray-500 dark:text-dark-muted">Awards</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all">
+                        <i class="fas fa-users text-4xl text-indigo-500 mb-2"></i>
+                        <h4 class="text-2xl font-bold">15+</h4>
+                        <p class="text-sm text-gray-500 dark:text-dark-muted">Clients</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all">
+                        <i class="fas fa-mug-hot text-4xl text-indigo-500 mb-2"></i>
+                        <h4 class="text-2xl font-bold">∞</h4>
+                        <p class="text-sm text-gray-500 dark:text-dark-muted">Coffee</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="py-20 bg-gray-50 dark:bg-dark-primary transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="reveal text-center">
+                <span class="inline-block text-indigo-600 dark:text-indigo-400 text-xs font-bold tracking-widest uppercase bg-indigo-50 dark:bg-indigo-900/30 px-4 py-1.5 rounded-full mb-3">Skills</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">My <span class="text-indigo-600 dark:text-indigo-400">Tech Stack</span></h2>
+                <p class="text-gray-600 dark:text-dark-secondary max-w-md mx-auto mt-2">Tools and technologies I work with daily</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 mt-10">
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fab fa-tailwind text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">Tailwind CSS</h4>
+                </div>
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fab fa-php text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">PHP (OOP)</h4>
+                </div>
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fab fa-laravel text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">Laravel</h4>
+                </div>
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fas fa-database text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">SQL</h4>
+                </div>
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fab fa-react text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">React</h4>
+                </div>
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fab fa-node-js text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">Node.js</h4>
+                </div>
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fab fa-python text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">Python</h4>
+                </div>
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fab fa-js-square text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">JavaScript</h4>
+                </div>
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fab fa-docker text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">Docker</h4>
+                </div>
+                <div class="skill-item bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-6 text-center shadow-sm">
+                    <i class="fab fa-aws text-5xl text-indigo-500"></i>
+                    <h4 class="font-semibold mt-2">AWS</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="py-20 bg-white dark:bg-dark-secondary transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="reveal">
+                <span class="inline-block text-indigo-600 dark:text-indigo-400 text-xs font-bold tracking-widest uppercase bg-indigo-50 dark:bg-indigo-900/30 px-4 py-1.5 rounded-full mb-3">Portfolio</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Featured <span class="text-indigo-600 dark:text-indigo-400">Projects</span></h2>
+                <p class="text-gray-600 dark:text-dark-secondary max-w-md mt-1">Each project is a story of problem-solving and innovation</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12" id="projectsGrid">
+                <!-- card 1 -->
+                <div class="project-card bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl overflow-hidden shadow-sm" data-category="web">
+                    <div class="h-48 relative group overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?q=80&w=1501&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="E-Commerce Platform" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-indigo-900/70 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <a href="https://electro-e-commerce-website.vercel.app/" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <a href="https://github.com/oderdare-star/Electro-E-Commerce-Website.git" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Bootstrap</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Css</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">JavaScript</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Electro-E-Commerce-Website</h3>
+                        <p class="text-gray-600 dark:text-dark-secondary text-sm mt-1">About
+A responsive e-commerce website built with HTML, CSS, and JavaScript. It features product listings, shopping cart functionality, and a modern user-friendly interface for online shopping.</p>
+                        <div class="flex gap-4 mt-4 text-sm font-medium text-gray-500 dark:text-dark-muted">
+                            <a href="https://github.com/oderdare-star/Electro-E-Commerce-Website.git" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://hospital-management-system-flax-one.vercel.app/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- card 2 -->
+                <div class="project-card bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl overflow-hidden shadow-sm" data-category="mobile">
+                    <div class="h-48 relative group overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1510519138101-570d1dca3d66?auto=format&fit=crop&w=600&q=80" alt="HealthTracker App" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-indigo-900/70 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <a href="https://hospital-management-system-flax-one.vercel.app/" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <a href="https://github.com/oderdare-star/Hospital-Management-System.git" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">TailWind</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">JavaScript</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Hospital-Management-System</h3>
+                        <p class="text-gray-600 dark:text-dark-secondary text-sm mt-1">A responsive hospital management website built with HTML, CSS, and JavaScript. It features patient management, appointment scheduling, and an intuitive user interface for healthcare services.</p>
+                        <div class="flex gap-4 mt-4 text-sm font-medium text-gray-500 dark:text-dark-muted">
+                            <a href="https://github.com/oderdare-star/Hospital-Management-System.git" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://hospital-management-system-flax-one.vercel.app/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- card 3 -->
+                <div class="project-card bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl overflow-hidden shadow-sm" data-category="web">
+                    <div class="h-48 relative group overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Analytics Dashboard" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-indigo-900/70 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <a href="https://oderdare-star.github.io/Shcol-project/register.html" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <a href="https://github.com/oderdare-star/Shcol-project.git" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">JavaScript</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Api</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Css</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Analytics Dashboard</h3>
+                        <p class="text-gray-600 dark:text-dark-secondary text-sm mt-1">Real-time business intelligence dashboard with interactive charts, reports, and user management.</p>
+                        <div class="flex gap-4 mt-4 text-sm font-medium text-gray-500 dark:text-dark-muted">
+                            <a href="https://github.com/oderdare-star/Shcol-project.git" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://oderdare-star.github.io/Shcol-project/register.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- card 4 -->
+                <div class="project-card bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl overflow-hidden shadow-sm" data-category="web">
+                    <div class="h-48 relative group overflow-hidden">
+                        <img src="https://raw.githubusercontent.com/farazc60/Project-Images/refs/heads/main/book%20publishing/comic%20book/crimson-comet-bg.png" alt="AI Support Chatbot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-indigo-900/70 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <a href="https://commic-book-project.vercel.app/" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <a href="https://github.com/oderdare-star/commicBook-project.git" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Html</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Css</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">JavaSecript</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Comic Book Website</h3>
+                        <p class="text-gray-600 dark:text-dark-secondary text-sm mt-1">A responsive comic book website built with HTML, CSS, and JavaScript. It features a modern design, interactive navigation, and a mobile-friendly layout for browsing comic collections.</p>
+                        <div class="flex gap-4 mt-4 text-sm font-medium text-gray-500 dark:text-dark-muted">
+                            <a href="https://github.com/oderdare-star/commicBook-project.git" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://commic-book-project.vercel.app/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- card 5 -->
+                <div class="project-card bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl overflow-hidden shadow-sm" data-category="design">
+                    <div class="h-48 relative group overflow-hidden">
+                        <img src="https://images2.imgbox.com/6e/50/mnDxZlvg_o.png" alt="Brand Design System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-indigo-900/70 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <a href="https://social-media-project-di3wopnw1-omar-derdare.vercel.app/" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <a href="https://github.com/oderdare-star/Social-Media-Project.git" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">JavaScript</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Css</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Social-Media-Project</h3>
+                        <p class="text-gray-600 dark:text-dark-secondary text-sm mt-1">A responsive social media web application built with HTML, CSS, and JavaScript. It features a modern interface, user posts, interactive feeds, and a mobile-friendly design</p>
+                        <div class="flex gap-4 mt-4 text-sm font-medium text-gray-500 dark:text-dark-muted">
+                            <a href="https://github.com/oderdare-star/Social-Media-Project.git" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://social-media-project-di3wopnw1-omar-derdare.vercel.app/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- card 6 -->
+                <div class="project-card bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl overflow-hidden shadow-sm" data-category="web">
+                    <div class="h-48 relative group overflow-hidden">
+                        <img src="https://images2.imgbox.com/0d/f5/R0OK2SVM_o.jpg" alt="Smart Wallet App" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <div class="absolute inset-0 bg-indigo-900/70 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <a href="https://restauration-de-prestige.vercel.app/" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <a href="https://github.com/oderdare-star/Restauration-de-Prestige.git" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Html</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">Css</span>
+                            <span class="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full">JavaScript</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Restauration-de-Prestige</h3>
+                        <p class="text-gray-600 dark:text-dark-secondary text-sm mt-1">A responsive restaurant website built with HTML, CSS, and JavaScript. It features an elegant design, menu showcase, online reservation section, and a mobile-friendly user experience.</p>
+                        <div class="flex gap-4 mt-4 text-sm font-medium text-gray-500 dark:text-dark-muted">
+                            <a href="https://github.com/oderdare-star/Restauration-de-Prestige.git" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://restauration-de-prestige.vercel.app/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" class="py-20 bg-gray-50 dark:bg-dark-primary transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="reveal text-center">
+                <span class="inline-block text-indigo-600 dark:text-indigo-400 text-xs font-bold tracking-widest uppercase bg-indigo-50 dark:bg-indigo-900/30 px-4 py-1.5 rounded-full mb-3">Testimonials</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">What Clients <span class="text-indigo-600 dark:text-indigo-400">Say</span></h2>
+                <p class="text-gray-600 dark:text-dark-secondary max-w-md mx-auto mt-1">Real feedback from people I've worked with</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                <div class="bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-8 shadow-sm reveal-scale">
+                    <div class="text-yellow-400 text-lg mb-3">★★★★★</div>
+                    <blockquote class="text-gray-600 dark:text-dark-secondary italic">"Omar delivered our e-commerce platform ahead of schedule. His attention to detail and ability to solve complex problems made the entire process seamless."</blockquote>
+                    <div class="flex items-center gap-4 mt-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center font-bold text-indigo-600 dark:text-indigo-400">AK</div>
+                        <div><h4 class="font-semibold">Amanda K.</h4><p class="text-sm text-gray-500 dark:text-dark-muted">CEO, TechStart Inc.</p></div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-8 shadow-sm reveal-scale" style="transition-delay:0.1s">
+                    <div class="text-yellow-400 text-lg mb-3">★★★★★</div>
+                    <blockquote class="text-gray-600 dark:text-dark-secondary italic">"Working with Omar was a game-changer. He not only built a beautiful product but also mentored our junior team, elevating everyone's skills."</blockquote>
+                    <div class="flex items-center gap-4 mt-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center font-bold text-indigo-600 dark:text-indigo-400">MR</div>
+                        <div><h4 class="font-semibold">Michael R.</h4><p class="text-sm text-gray-500 dark:text-dark-muted">CTO, CloudNine</p></div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-2xl p-8 shadow-sm reveal-scale" style="transition-delay:0.2s">
+                    <div class="text-yellow-400 text-lg mb-3">★★★★★</div>
+                    <blockquote class="text-gray-600 dark:text-dark-secondary italic">"Omar's ability to translate complex requirements into a clean, intuitive interface is unmatched. He's a true full-stack powerhouse."</blockquote>
+                    <div class="flex items-center gap-4 mt-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center font-bold text-indigo-600 dark:text-indigo-400">SL</div>
+                        <div><h4 class="font-semibold">Sarah L.</h4><p class="text-sm text-gray-500 dark:text-dark-muted">Product Lead, DesignHub</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="py-12 bg-white dark:bg-dark-secondary border-t border-gray-200 dark:border-dark-border transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-gray-100 dark:border-dark-border pb-6 mb-6 text-sm text-gray-600 dark:text-dark-secondary">
+                <!-- Direct Contacts Row -->
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="tel:+212625696374" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors flex items-center gap-2">
+                        <i class="fas fa-phone text-indigo-500"></i> +212 625 696 374
+                    </a>
+                    <a href="mailto:oderdare@gmail.com" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors flex items-center gap-2">
+                        <i class="fas fa-envelope text-indigo-500"></i> oderdare@gmail.com
+                    </a>
+                    <span class="flex items-center gap-2"><i class="fas fa-globe text-indigo-500"></i> Morocco</span>
+                </div>
+                <!-- Social navigation links -->
+                <div class="flex gap-4 text-xl">
+                    <a href="https://github.com/oderdare-star" target="_blank" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/devomarlogic?igsh=MXNkamhwNWxjaXFmMQ==" target="_blank" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-dark-muted">
+                <p>&copy; 2026 Omar Derdare. Crafted with <i class="fas fa-heart text-indigo-500"></i></p>
+                <div class="flex gap-6">
+                    <a href="#hero" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+                    <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
+                    <a href="#testimonials" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Testimonials</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-xl shadow-2xl px-6 py-3.5 flex items-center gap-3 text-gray-800 dark:text-dark-primary translate-y-[120px] opacity-0 toast transition-all duration-500 z-50">
+        <i class="fas fa-check-circle text-green-500 text-xl"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script>
+        // ===== THEME TOGGLE =====
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        // Load saved theme
+        let currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            html.classList.add('dark');
+            themeIcon.className = 'fas fa-sun';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // ===== MOBILE MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ===== ACTIVE NAV LINK (scroll) =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a, #mobileMenu a');
+        window.addEventListener('scroll', () => {
+            let current = 'hero';
+            sections.forEach(section => {
+                const top = section.offsetTop - 120;
+                if (window.scrollY >= top) current = section.id;
+            });
+            navLinks.forEach(a => {
+                a.classList.toggle('text-indigo-600', a.getAttribute('href') === '#' + current);
+            });
+        });
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        revealElements.forEach(el => observer.observe(el));
+
+        // ===== TOAST (demo) =====
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // show toast on project demo/github click (just for demo)
+        document.querySelectorAll('.project-card a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // block link if it's just "#"
+                if(link.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    toastMessage.textContent = 'Opening project link...';
+                    toast.classList.remove('hide', 'opacity-0', 'translate-y-[120px]');
+                    toast.classList.add('show', 'opacity-100', 'translate-y-0');
+                    setTimeout(() => {
+                        toast.classList.remove('show', 'opacity-100', 'translate-y-0');
+                        toast.classList.add('hide', 'opacity-0', 'translate-y-[120px]');
+                    }, 2500);
+                }
+            });
+        });
+
+        console.log('🚀 Portfolio loaded successfully!');
+    </script>
+</body>
+</html>
